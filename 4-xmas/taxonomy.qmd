@@ -1,3 +1,5 @@
+# Taxonomy
+
 The extension of an LLM's isolated outputs into an LLM-based agent's extended decision trajectory demands a similar evolution towards more holistic Explainable AI. Although several taxonomies for single-agent system explainability exist in current literature, the motivations behind the definition of each dimensions fall out of scope for this work. Taxonomies that characterize agentic explainability based on human interaction (1), abstraction (2), or methodologies (3) can provide merit in their respective fields, but for the sake of practicality a "journalist" distinction of agentic explainability is used in this work, taking inspiration from (4). Namely, the five W's (with "Where" replaced with "How") provide a practical overview of the dimensions within the field of agent explainability. Although these dimensions may not be collectively exhaustive, there are practical advantages of approaching agentic xAI through this lens. Note that the larger scope of "transparency" is scoped down into "explainability" for this work.
 
 Consider @fig-xmas-explainability-taxonomy, which illustrates the orthogonal distinctions within agentic explainability:

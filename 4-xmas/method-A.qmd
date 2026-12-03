@@ -1,4 +1,4 @@
-# Method(s) Page 1
+# Interpretable Frameworks
 
 As multi-agent systems inherit language models as a fundamental building block for cognitive function, they likewise inherit their respective explainability methods. These methods largely define the current state of multi-agent explainability, addressing the black-box language models that scale into multi-agent systems. However, this approach overlooks the aspects of multi-agent systems that are fundamentally unique---that is, aspects that aren't inherited but are acquired. For example, LLM-based planning---a uniquely agentic system feature---is yet to have a standard framework which completes its explainability. Similar cases can be found for self-reflection mechanisms, and other dimensions of multi-agent systems.
 
@@ -24,16 +24,13 @@ CrewAI is a similar open-source framework for developing AI-agent systems. Rathe
 2. Hierarchical Delegation and Role-based Coordination: The hierarchy of agents are explicitly defined, including agent roles, goals and responsibilities. These include, but are not limited to, the "manager" agent and the subordinate agents, and their written roles. Thus, the causalities of agent behavior can be traced more clearly. 
 3. Task Validation: Predefined output expectation and validation mechanisms which assess agent outputs (that is, whether they satisfy requirements), are included in CrewAI. Traceable acceptance or rejection decisions are exposed through comprehensible criteria.
 
-Overall, CrewAI extends upon revealing the workflow of the agents by including agent-specific details, supporting transparency and interpretability. Nevertheless, the limitations of interpretable frameworks are 
+Overall, CrewAI extends upon revealing the workflow of the agents by including agent-specific details, supporting transparency and interpretability. Nevertheless, the limitations of using interpretable frameworks for explainability is clear; interpretability is not explainability. As of the time of writing, explicit explainability remains underdeveloped within general-purpose frameworks for LLM-based multi-agent systems. Existing orchestration frameworks, like CrewAI and LangGraph may facilitate transparency and interpretability, but are limited by their scope. A notable future research direction for explainable multi-agent systems is the integration of explainability into general-purpose orchestration frameworks, as workflow development typically omits explainability and existing research is not always directly transferable to practical frameworks.
 
-<!--
-limitations
-future work
-examples?
--->
 
 <!--
 https://docs.langchain.com/oss/python/langgraph/overview
 https://docs.langchain.com/
 https://docs.crewai.com/
+
+https://link.springer.com/article/10.1007/s10458-026-09783-3
 -->
