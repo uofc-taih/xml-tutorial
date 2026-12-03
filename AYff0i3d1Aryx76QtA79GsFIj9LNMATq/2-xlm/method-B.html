@@ -396,13 +396,15 @@ window.Quarto = {
   <ul>
   <li><a href="#what-do-the-codes-explain" id="toc-what-do-the-codes-explain" class="nav-link active" data-scroll-target="#what-do-the-codes-explain"><span class="header-section-number">12.1</span> What do the codes explain?</a></li>
   <li><a href="#where-does-the-evidence-come-from" id="toc-where-does-the-evidence-come-from" class="nav-link" data-scroll-target="#where-does-the-evidence-come-from"><span class="header-section-number">12.2</span> Where does the evidence come from?</a></li>
-  <li><a href="#general-architecture" id="toc-general-architecture" class="nav-link" data-scroll-target="#general-architecture"><span class="header-section-number">12.3</span> How do VQ-VAE-based methods work?</a>
+  <li><a href="#general-architecture" id="toc-general-architecture" class="nav-link" data-scroll-target="#general-architecture"><span class="header-section-number">12.3</span> Which method? Concept discovery with a discrete codebook</a>
   <ul class="collapse">
   <li><a href="#discrete-codebook" id="toc-discrete-codebook" class="nav-link" data-scroll-target="#discrete-codebook"><span class="header-section-number">12.3.1</span> Learning a discrete codebook</a></li>
   <li><a href="#training-objective" id="toc-training-objective" class="nav-link" data-scroll-target="#training-objective"><span class="header-section-number">12.3.2</span> Reconstruction and training</a></li>
   <li><a href="#interpreting-code-groups" id="toc-interpreting-code-groups" class="nav-link" data-scroll-target="#interpreting-code-groups"><span class="header-section-number">12.3.3</span> Giving codes a concept meaning</a></li>
   <li><a href="#explaining-with-code-groups" id="toc-explaining-with-code-groups" class="nav-link" data-scroll-target="#explaining-with-code-groups"><span class="header-section-number">12.3.4</span> Using codes to explain a prediction</a></li>
   </ul></li>
+  <li><a href="#how-can-we-test-whether-a-code-helps-explain-a-prediction" id="toc-how-can-we-test-whether-a-code-helps-explain-a-prediction" class="nav-link" data-scroll-target="#how-can-we-test-whether-a-code-helps-explain-a-prediction"><span class="header-section-number">12.4</span> How can we test whether a code helps explain a prediction?</a></li>
+  <li><a href="#why-use-a-codebook-and-who-is-it-useful-for" id="toc-why-use-a-codebook-and-who-is-it-useful-for" class="nav-link" data-scroll-target="#why-use-a-codebook-and-who-is-it-useful-for"><span class="header-section-number">12.5</span> Why use a codebook, and who is it useful for?</a></li>
   </ul>
 </nav>
     </div>
@@ -457,7 +459,7 @@ window.Quarto = {
 <p>In our <a href="../2-xlm/taxonomy.html">taxonomy</a>, VQ-VAE-based methods help us examine the information in a language model’s internal representations. Each code groups encoded activations that the reconstruction model treats as similar, and we inspect their associated words and contexts to look for a shared meaning. Some groups may describe threatening language, sarcasm, or grammatical patterns, while others may contain several meanings that do not fit one clear concept name. <a href="https://arxiv.org/abs/2602.02726v2">VQLC</a> uses these assignments to construct and inspect latent concepts.</p>
 <p>For our chess example, suppose the activation for “destroy” is assigned to a code whose other examples mostly contain literal threats. This places its encoded representation alongside threatening contexts, despite the competitive setting. It gives us a possible explanation for the classifier’s mistake. We can test this by changing the relevant activations and checking whether the prediction changes. The assignment alone does not show which information the classifier used.</p>
 <p>The same codebook can be used across comments. Looking at its groups across the dataset gives us a global view of the patterns it has learned. For a local explanation, we inspect the codes assigned to relevant tokens in one comment and retrieve examples from those groups.</p>
-<p>Unlike the standard supervised <a href="../2-xlm/method-A.html">Concept Bottleneck Model (CBM) in Method A</a>, these methods learn their groups without predefined concept annotations. The original language model continues to make predictions through its own network, without passing through the discovered codes. The groups help us interpret its activations, but explaining a particular prediction also requires checking how the information they represent affects the output.</p>
+<p>Unlike the standard supervised <a href="../2-xlm/method-A.html">Concept Bottleneck Model (CBM) in Method A</a>, these methods learn their groups without predefined concept annotations. We train the VQ-VAE on activations from an already trained language model, keeping that model’s weights fixed. The language model still makes its predictions without using the codebook. The groups help us interpret its activations, but explaining a particular prediction also requires checking how the information they represent affects the output.</p>
 </section>
 <section id="where-does-the-evidence-come-from" class="level2" data-number="12.2">
 <h2 data-number="12.2" class="anchored" data-anchor-id="where-does-the-evidence-come-from"><span class="header-section-number">12.2</span> Where does the evidence come from?</h2>
@@ -467,7 +469,7 @@ window.Quarto = {
 <p>This analysis requires access to internal activations and a corpus covering varied contexts. Generated text or predicted labels alone are insufficient to train an activation-reconstruction model.</p>
 </section>
 <section id="general-architecture" class="level2" data-number="12.3">
-<h2 data-number="12.3" class="anchored" data-anchor-id="general-architecture"><span class="header-section-number">12.3</span> How do VQ-VAE-based methods work?</h2>
+<h2 data-number="12.3" class="anchored" data-anchor-id="general-architecture"><span class="header-section-number">12.3</span> Which method? Concept discovery with a discrete codebook</h2>
 <p>The original <a href="https://proceedings.neurips.cc/paper/2017/hash/7a98af17e63a0ac09ce2e96d03992fbc-Abstract.html">VQ-VAE</a> learned discrete representations for images, video, and speech. For an image, an encoder produces a grid of feature vectors, a quantizer replaces each vector with a codebook entry, and a decoder reconstructs the image. A generative model can learn a distribution over codes in this compressed space. <a href="https://proceedings.neurips.cc/paper/2019/hash/5f8e2fa1718d1bbcadf1cd9c7a54fb8c-Abstract.html">VQ-VAE-2</a> added a hierarchy of codebooks at different spatial scales.</p>
 <p>For language-model interpretation, both the input and the reconstruction target are activation vectors. The encoder learns a transformation of those activations, the quantizer replaces each transformed vector with a shared entry, and the decoder tries to recover the target from the selected entries. Here, the encoder and decoder belong to the additional reconstruction model, not the original language model.</p>
 <p>Suppose the encoded activation for “chess” is closest to the vector for code 3, as in <a href="#fig-vqvae-single-layer" class="quarto-xref">Figure&nbsp;<span>12.1</span></a>. The decoder receives that vector.</p>
@@ -607,9 +609,18 @@ Figure&nbsp;12.3: “Great” appears in both groups. After a cancellation it su
 <li><p>Suppose most examples in that group are threats. The reconstruction model has grouped this use of “destroy” with threatening language, even though the comment is about chess. If the group also contains playful competition, “literal threats” may not describe it well. These examples suggest a possible reason for the mistake, but we still need to test whether the classifier used that information.</p></li>
 </ol>
 <p>The same steps apply to “brilliant” in the second comment and to positions in the dismissive sentence. A causal language model can only use earlier and current tokens at each position, so its activation for “brilliant” cannot use the sentence that follows. A bidirectional model such as <a href="https://aclanthology.org/N19-1423/">BERT</a> can use that later context. A praise-like code at the earlier position does not by itself show that the classifier missed the sarcasm when processing the full comment.</p>
-
-
 </section>
+</section>
+<section id="how-can-we-test-whether-a-code-helps-explain-a-prediction" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="how-can-we-test-whether-a-code-helps-explain-a-prediction"><span class="header-section-number">12.4</span> How can we test whether a code helps explain a prediction?</h2>
+<p>Suppose “destroy” shares a code with literal threats. Did that pattern contribute to the classifier’s <em>toxic</em> prediction for the chess comment? Following <a href="https://arxiv.org/html/2602.02726v2#S5.SS2">VQLC</a>, we can average the token activations assigned to that code to get a direction. We remove the part of the comment’s hidden state that points in that direction, run the rest of the classifier again, and compare the probability of <em>toxic</em> before and after the edit. If an equally large edit in an unrelated direction lowers the probability just as much, the drop tells us little about this code in particular. <a href="https://arxiv.org/html/2506.20040v4#S4.SS1">CLVQ-VAE</a> asks a different question: after the edit, can a separate classifier, called a <em>probe</em>, still predict the label? A drop in probe accuracy does not tell us whether the original classifier changed its prediction.</p>
+</section>
+<section id="why-use-a-codebook-and-who-is-it-useful-for" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="why-use-a-codebook-and-who-is-it-useful-for"><span class="header-section-number">12.5</span> Why use a codebook, and who is it useful for?</h2>
+<p>A developer investigating the chess mistake could search for other comments containing “destroy”, but that would miss challenges like “You don’t stand a chance in the rematch.” The codebook gives the developer another way to find cases to compare: a token in a differently worded comment may have received the same code as “destroy”.</p>
+<p>A moderation reviewer can read those comments in context and distinguish friendly challenges from actual threats without seeing the classifier’s predictions. The developer can then check which of the friendly challenges the classifier flagged. If the mistake recurs across different wordings, those comments make useful test cases. If the classifier usually tells banter from threats even when they share a code, the code alone does little to explain the chess mistake.</p>
+
+
 </section>
 
 </main> <!-- /main -->

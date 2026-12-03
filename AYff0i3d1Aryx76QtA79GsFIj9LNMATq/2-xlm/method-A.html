@@ -396,7 +396,7 @@ window.Quarto = {
   <ul>
   <li><a href="#what-does-a-cbm-explain" id="toc-what-does-a-cbm-explain" class="nav-link active" data-scroll-target="#what-does-a-cbm-explain"><span class="header-section-number">11.1</span> What does a CBM explain?</a></li>
   <li><a href="#where-does-the-explanation-come-from" id="toc-where-does-the-explanation-come-from" class="nav-link" data-scroll-target="#where-does-the-explanation-come-from"><span class="header-section-number">11.2</span> Where does the explanation come from?</a></li>
-  <li><a href="#architecture-and-inference" id="toc-architecture-and-inference" class="nav-link" data-scroll-target="#architecture-and-inference"><span class="header-section-number">11.3</span> How does a CBM make a prediction?</a>
+  <li><a href="#architecture-and-inference" id="toc-architecture-and-inference" class="nav-link" data-scroll-target="#architecture-and-inference"><span class="header-section-number">11.3</span> Which method? Prediction through a concept bottleneck</a>
   <ul class="collapse">
   <li><a href="#concept-predictor-and-concept-values" id="toc-concept-predictor-and-concept-values" class="nav-link" data-scroll-target="#concept-predictor-and-concept-values"><span class="header-section-number">11.3.1</span> Concept predictor and concept values</a></li>
   <li><a href="#task-predictor" id="toc-task-predictor" class="nav-link" data-scroll-target="#task-predictor"><span class="header-section-number">11.3.2</span> Task predictor</a></li>
@@ -407,7 +407,7 @@ window.Quarto = {
   <li><a href="#reducing-the-need-for-concept-annotations" id="toc-reducing-the-need-for-concept-annotations" class="nav-link" data-scroll-target="#reducing-the-need-for-concept-annotations"><span class="header-section-number">11.4.2</span> Reducing the need for concept annotations</a></li>
   <li><a href="#concept-interventions" id="toc-concept-interventions" class="nav-link" data-scroll-target="#concept-interventions"><span class="header-section-number">11.4.3</span> Concept interventions</a></li>
   </ul></li>
-  <li><a href="#evaluating-a-cbm" id="toc-evaluating-a-cbm" class="nav-link" data-scroll-target="#evaluating-a-cbm"><span class="header-section-number">11.5</span> Which checks should a CBM pass?</a>
+  <li><a href="#evaluating-a-cbm" id="toc-evaluating-a-cbm" class="nav-link" data-scroll-target="#evaluating-a-cbm"><span class="header-section-number">11.5</span> How do we evaluate a CBM explanation?</a>
   <ul class="collapse">
   <li><a href="#task-and-concept-performance" id="toc-task-and-concept-performance" class="nav-link" data-scroll-target="#task-and-concept-performance"><span class="header-section-number">11.5.1</span> Task and concept performance</a></li>
   <li><a href="#faithfulness-and-completeness" id="toc-faithfulness-and-completeness" class="nav-link" data-scroll-target="#faithfulness-and-completeness"><span class="header-section-number">11.5.2</span> Faithfulness and completeness</a></li>
@@ -497,7 +497,7 @@ window.Quarto = {
 <p>Even when all information passes through the concept layer, its numerical values might carry more information than the named concepts suggest. We will return to this issue when evaluating faithfulness.</p>
 </section>
 <section id="architecture-and-inference" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="architecture-and-inference"><span class="header-section-number">11.3</span> How does a CBM make a prediction?</h2>
+<h2 data-number="11.3" class="anchored" data-anchor-id="architecture-and-inference"><span class="header-section-number">11.3</span> Which method? Prediction through a concept bottleneck</h2>
 <p>There are two learned components: a concept predictor <span class="math inline">\(g_\theta\)</span> and a task predictor <span class="math inline">\(f_\phi\)</span>. For classification, <span class="math inline">\(f_\phi\)</span> calculates task logits, which are real-valued class outputs before conversion to probabilities. The final class prediction is obtained from those probabilities:</p>
 <p><span id="eq-cbm-pipeline"><span class="math display">\[
 x
@@ -735,7 +735,7 @@ c_j^{\text{edit}}, &amp; j\in S,\\
 </section>
 </section>
 <section id="evaluating-a-cbm" class="level2" data-number="11.5">
-<h2 data-number="11.5" class="anchored" data-anchor-id="evaluating-a-cbm"><span class="header-section-number">11.5</span> Which checks should a CBM pass?</h2>
+<h2 data-number="11.5" class="anchored" data-anchor-id="evaluating-a-cbm"><span class="header-section-number">11.5</span> How do we evaluate a CBM explanation?</h2>
 <p>A high recommendation accuracy is not enough to evaluate the explanation. We also need to check the concept predictions and the effects of correcting them.</p>
 <section id="task-and-concept-performance" class="level3" data-number="11.5.1">
 <h3 data-number="11.5.1" class="anchored" data-anchor-id="task-and-concept-performance"><span class="header-section-number">11.5.1</span> Task and concept performance</h3>
