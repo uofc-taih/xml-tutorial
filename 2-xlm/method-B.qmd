@@ -29,7 +29,7 @@ For our chess example, suppose the activation for "destroy" is assigned to a cod
 
 The same codebook can be used across comments. Looking at its groups across the dataset gives us a global view of the patterns it has learned. For a local explanation, we inspect the codes assigned to relevant tokens in one comment and retrieve examples from those groups.
 
-Unlike the standard supervised [Concept Bottleneck Model (CBM) in Method A](method-A.qmd), these methods learn their groups without predefined concept annotations. The original language model continues to make predictions through its own network, without passing through the discovered codes. The groups help us interpret its activations, but explaining a particular prediction also requires checking how the information they represent affects the output.
+Unlike the standard supervised [Concept Bottleneck Model (CBM) in Method A](method-A.qmd), these methods learn their groups without predefined concept annotations. We train the VQ-VAE on activations from an already trained language model, keeping that model’s weights fixed. The language model still makes its predictions without using the codebook. The groups help us interpret its activations, but explaining a particular prediction also requires checking how the information they represent affects the output.
 
 ## Where does the evidence come from?
 
@@ -41,7 +41,7 @@ For each assignment, retain the source text and mark the token whose activation 
 
 This analysis requires access to internal activations and a corpus covering varied contexts. Generated text or predicted labels alone are insufficient to train an activation-reconstruction model.
 
-## How do VQ-VAE-based methods work? {#general-architecture}
+## Which method? Concept discovery with a discrete codebook {#general-architecture}
 
 The original [VQ-VAE](https://proceedings.neurips.cc/paper/2017/hash/7a98af17e63a0ac09ce2e96d03992fbc-Abstract.html) learned discrete representations for images, video, and speech. For an image, an encoder produces a grid of feature vectors, a quantizer replaces each vector with a codebook entry, and a decoder reconstructs the image. A generative model can learn a distribution over codes in this compressed space. [VQ-VAE-2](https://proceedings.neurips.cc/paper/2019/hash/5f8e2fa1718d1bbcadf1cd9c7a54fb8c-Abstract.html) added a hierarchy of codebooks at different spatial scales.
 
@@ -188,3 +188,13 @@ We can use these groups to inspect a prediction. For the chess comment, we look 
 3. Suppose most examples in that group are threats. The reconstruction model has grouped this use of "destroy" with threatening language, even though the comment is about chess. If the group also contains playful competition, "literal threats" may not describe it well. These examples suggest a possible reason for the mistake, but we still need to test whether the classifier used that information.
 
 The same steps apply to "brilliant" in the second comment and to positions in the dismissive sentence. A causal language model can only use earlier and current tokens at each position, so its activation for "brilliant" cannot use the sentence that follows. A bidirectional model such as [BERT](https://aclanthology.org/N19-1423/) can use that later context. A praise-like code at the earlier position does not by itself show that the classifier missed the sarcasm when processing the full comment.
+
+## How can we test whether a code helps explain a prediction?
+
+Suppose “destroy” shares a code with literal threats. Did that pattern contribute to the classifier’s *toxic* prediction for the chess comment? Following [VQLC](https://arxiv.org/html/2602.02726v2#S5.SS2), we can average the token activations assigned to that code to get a direction. We remove the part of the comment’s hidden state that points in that direction, run the rest of the classifier again, and compare the probability of *toxic* before and after the edit. If an equally large edit in an unrelated direction lowers the probability just as much, the drop tells us little about this code in particular. [CLVQ-VAE](https://arxiv.org/html/2506.20040v4#S4.SS1) asks a different question: after the edit, can a separate classifier, called a *probe*, still predict the label? A drop in probe accuracy does not tell us whether the original classifier changed its prediction.
+
+## Why use a codebook, and who is it useful for?
+
+A developer investigating the chess mistake could search for other comments containing “destroy”, but that would miss challenges like “You don’t stand a chance in the rematch.” The codebook gives the developer another way to find cases to compare: a token in a differently worded comment may have received the same code as “destroy”.
+
+A moderation reviewer can read those comments in context and distinguish friendly challenges from actual threats without seeing the classifier’s predictions. The developer can then check which of the friendly challenges the classifier flagged. If the mistake recurs across different wordings, those comments make useful test cases. If the classifier usually tells banter from threats even when they share a code, the code alone does little to explain the chess mistake.

@@ -40,7 +40,7 @@ In a strict CBM, the task predictor receives only the concept vector. This gives
 
 Even when all information passes through the concept layer, its numerical values might carry more information than the named concepts suggest. We will return to this issue when evaluating faithfulness.
 
-## How does a CBM make a prediction? {#architecture-and-inference}
+## Which method? Prediction through a concept bottleneck {#architecture-and-inference}
 
 There are two learned components: a concept predictor $g_\theta$ and a task predictor $f_\phi$. For classification, $f_\phi$ calculates task logits, which are real-valued class outputs before conversion to probabilities. The final class prediction is obtained from those probabilities:
 
@@ -310,7 +310,7 @@ Suppose the concept predictor mistakenly gives our review a service-speed value 
 
 This is a correction to the model's reading of the same review. It does not describe what would happen if the restaurant actually served the customer faster. Corrections also need to respect the representation: a probability-based concept can be edited on its probability scale, whereas a logit-based bottleneck needs an appropriate logit value. Related categorical concepts should be edited consistently.
 
-## Which checks should a CBM pass? {#evaluating-a-cbm}
+## How do we evaluate a CBM explanation? {#evaluating-a-cbm}
 
 A high recommendation accuracy is not enough to evaluate the explanation. We also need to check the concept predictions and the effects of correcting them.
 

@@ -1,8 +1,8 @@
 # Taxonomy
 
-We organize LLM explainability around seven questions: **which, what, where, when, how, how, why, and who**, as shown in @fig-llm-explainability-taxonomy. These questions help us describe what each method explains, how it works, and how it is used and evaluated.
+We organize LLM explainability around seven questions: **which, what, where, when, how, why, and who**, as shown in @fig-llm-explainability-taxonomy. These questions help us describe what each method explains, how it works, and how it is used and evaluated.
 
-The chapters that follow will each focus on an explanation method from the "**Which**" column, highlighted in yellow. We will use the other six questions to discuss what the method explains, where its evidence comes from, when and why to use it, how to evaluate it, and who it is useful for.
+The **Which** column, highlighted in yellow, identifies the explanation method. Each method chapter uses the other six questions to discuss what the method explains, where its evidence comes from, when it is used, how to evaluate the explanation, why it is useful, and who uses it.
 
 ::: {style="text-align: center;"}
 ![A taxonomy of LLM explainability.](../figures/xlm/llm_explanability_taxanomy.svg){#fig-llm-explainability-taxonomy width=100%}
