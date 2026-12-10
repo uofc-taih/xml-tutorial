@@ -1,1 +1,33 @@
-# ...
+# Method C: Sparse Autoencoders (SAEs)
+
+When an \acr{llm} processes a sentence, it represents each token as a high-dimensional vector of activations. These activations are difficult to interpret directly, since individual dimensions rarely correspond to individual concepts, known as superposition. An \acr{sae} addresses this by decomposing each activation into a small number of interpretable components. One component might indicate that the text is in French, and another that it expresses a negative opinion. Formally, let $\mathbf{h}_t \in \mathbb{R}^{d}$ denote the activation vector that the \acr{llm} computes for token $t$ at a chosen layer. The \acr{sae} approximates $\mathbf{h}_t$ as a weighted sum of learned directions, referred to as features. For any given token, only a few features are active, and each has an associated activation strength.
+
+
+Read: 
+- https://adamkarvonen.github.io/machine_learning/2024/06/11/sae-intuitions.html 
+- https://www.alignmentforum.org/posts/z6QQJbtpkEAX3Aojj/interim-research-report-taking-features-out-of-superposition 
+- https://proceedings.iclr.cc/paper_files/paper/2024/file/1fa1ab11f4bd5f94b2ec20e794dbfa3b-Paper-Conference.pdf 
+- https://transformer-circuits.pub/2022/toy_model/index.html
+
+## Neurons and Superposition
+
+A couple of points to cover 
+- Polysemantic neurons and superposition hypothesis [move to intro?]
+  - mention where it is explained
+- Linear representation hypothesis (LRH) - stays here  
+- How sparse coding was applied (History)
+
+## Architecture and Training SAEs
+
+- https://ai.google.dev/gemma/docs/gemma_scope
+  - https://colab.research.google.com/drive/1NhWjg7n0nhfW--CjtsOdw5A5J\_-Bzn4r?usp=sharing
+
+## Why Features Are Concepts
+
+## Interpreting SAEs
+
+## What do SAEs Explain
+
+## Evaluation
+
+## Limitations
