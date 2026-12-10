@@ -48,7 +48,10 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c6996704a8058c51d3b7f01f08f08d21.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-94dabbc82ab56ceefb6255507213449c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -423,7 +426,18 @@ window.Quarto = {
 </header>
 
 
+<p>Sparse Autoencoders are a type of autoencoders which have architecturally similar component to a standard autoencoders. Autoencoders encoders have two components, an ecoder and a decoder. The encoder neural network accepts an input that encodes into a lower dimensional space that the input, while the decoder reconstructs the original input from the encoded lower dimensional space.</p>
 <p>When an large language model (LLM) processes a sentence, it represents each token as a high-dimensional vector of activations. These activations are difficult to interpret directly, since individual dimensions rarely correspond to individual concepts, known as superposition. While this is desirable and an efficient way of learning for neural networks, it brings challenges for mechanistic interpretability where we want to understand how decisions are made. An sparse autoencoder (SAE) addresses this by decomposing each activation into a small number of interpretable components. One component might indicate that the text is in French, and another that it expresses a negative opinion. Formally, let <span class="math inline">\(\mathbf{h}_t \in \mathbb{R}^{d}\)</span> denote the activation vector that the LLM computes for token <span class="math inline">\(t\)</span> at a chosen layer. The SAE approximates <span class="math inline">\(\mathbf{h}_t\)</span> as a weighted sum of learned directions, referred to as features. For any given token, only a few features are active, and each has an associated activation strength.</p>
+<div id="fig-sae-architecture" class="quarto-float quarto-figure quarto-figure-center anchored" alt="An input vector x of dimension d is encoded by ReLU of W_enc x plus b into a sparse code z of dimension m, much larger than d. Only three of nine features are active. The decoder W_dec z plus b reconstructs x-hat of dimension d.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sae-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../figures/xlm/method-diagrams/sparse_autoencoder.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;13.1: A sparse autoencoder encodes an activation into a much wider sparse code, where only a few features are active, then decodes that code to reconstruct the original activation."><img src="../figures/xlm/method-diagrams/sparse_autoencoder.svg" class="img-fluid figure-img" style="width:100.0%" alt="An input vector x of dimension d is encoded by ReLU of W_enc x plus b into a sparse code z of dimension m, much larger than d. Only three of nine features are active. The decoder W_dec z plus b reconstructs x-hat of dimension d."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sae-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.1: A sparse autoencoder encodes an activation into a much wider sparse code, where only a few features are active, then decodes that code to reconstruct the original activation.
+</figcaption>
+</figure>
+</div>
 <p>Read: - https://adamkarvonen.github.io/machine_learning/2024/06/11/sae-intuitions.html - https://www.alignmentforum.org/posts/z6QQJbtpkEAX3Aojj/interim-research-report-taking-features-out-of-superposition - https://proceedings.iclr.cc/paper_files/paper/2024/file/1fa1ab11f4bd5f94b2ec20e794dbfa3b-Paper-Conference.pdf - https://transformer-circuits.pub/2022/toy_model/index.html</p>
 <section id="neurons-and-superposition" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="neurons-and-superposition"><span class="header-section-number">13.1</span> Neurons and Superposition</h2>
@@ -947,6 +961,38 @@ window.Quarto = {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
