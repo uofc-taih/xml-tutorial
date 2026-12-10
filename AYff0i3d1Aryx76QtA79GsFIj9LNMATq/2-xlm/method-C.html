@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-46ef651ec3359c42d3a49212f5c52c99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c6996704a8058c51d3b7f01f08f08d21.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -423,7 +423,7 @@ window.Quarto = {
 </header>
 
 
-<p>When an large language model (LLM) processes a sentence, it represents each token as a high-dimensional vector of activations. These activations are difficult to interpret directly, since individual dimensions rarely correspond to individual concepts, known as superposition. An sparse autoencoder (SAE) addresses this by decomposing each activation into a small number of interpretable components. One component might indicate that the text is in French, and another that it expresses a negative opinion. Formally, let <span class="math inline">\(\mathbf{h}_t \in \mathbb{R}^{d}\)</span> denote the activation vector that the LLM computes for token <span class="math inline">\(t\)</span> at a chosen layer. The SAE approximates <span class="math inline">\(\mathbf{h}_t\)</span> as a weighted sum of learned directions, referred to as features. For any given token, only a few features are active, and each has an associated activation strength.</p>
+<p>When an large language model (LLM) processes a sentence, it represents each token as a high-dimensional vector of activations. These activations are difficult to interpret directly, since individual dimensions rarely correspond to individual concepts, known as superposition. While this is desirable and an efficient way of learning for neural networks, it brings challenges for mechanistic interpretability where we want to understand how decisions are made. An sparse autoencoder (SAE) addresses this by decomposing each activation into a small number of interpretable components. One component might indicate that the text is in French, and another that it expresses a negative opinion. Formally, let <span class="math inline">\(\mathbf{h}_t \in \mathbb{R}^{d}\)</span> denote the activation vector that the LLM computes for token <span class="math inline">\(t\)</span> at a chosen layer. The SAE approximates <span class="math inline">\(\mathbf{h}_t\)</span> as a weighted sum of learned directions, referred to as features. For any given token, only a few features are active, and each has an associated activation strength.</p>
 <p>Read: - https://adamkarvonen.github.io/machine_learning/2024/06/11/sae-intuitions.html - https://www.alignmentforum.org/posts/z6QQJbtpkEAX3Aojj/interim-research-report-taking-features-out-of-superposition - https://proceedings.iclr.cc/paper_files/paper/2024/file/1fa1ab11f4bd5f94b2ec20e794dbfa3b-Paper-Conference.pdf - https://transformer-circuits.pub/2022/toy_model/index.html</p>
 <section id="neurons-and-superposition" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="neurons-and-superposition"><span class="header-section-number">13.1</span> Neurons and Superposition</h2>
