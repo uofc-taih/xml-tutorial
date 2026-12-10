@@ -19,4 +19,8 @@ acronyms:
       plural:
         shortname: MAS
         longname: multi-agent systems
+
+    - key: sae
+      shortname: SAE
+      longname: sparse autoencoder
 ---
