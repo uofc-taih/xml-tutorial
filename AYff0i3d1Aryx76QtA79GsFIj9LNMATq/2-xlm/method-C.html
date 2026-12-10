@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>13&nbsp; … – Learn XAI: Explainable AI for Everyone</title>
+<title>13&nbsp; Method C: Sparse Autoencoders (SAEs) – Learn XAI: Explainable AI for Everyone</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-afaef1fed05caacfc3072a2a24a7cf3f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46ef651ec3359c42d3a49212f5c52c99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -78,6 +78,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <meta name="robots" content="noindex, nofollow">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -91,7 +120,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../2-xlm/introduction.html">Explainable Language Models</a></li><li class="breadcrumb-item"><a href="../2-xlm/method-C.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">…</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../2-xlm/introduction.html">Explainable Language Models</a></li><li class="breadcrumb-item"><a href="../2-xlm/method-C.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Method C: Sparse Autoencoders (SAEs)</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -229,7 +258,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-xlm/method-C.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">…</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Method C: Sparse Autoencoders (SAEs)</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -357,15 +386,27 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#neurons-and-superposition" id="toc-neurons-and-superposition" class="nav-link active" data-scroll-target="#neurons-and-superposition"><span class="header-section-number">13.1</span> Neurons and Superposition</a></li>
+  <li><a href="#architecture-and-training-saes" id="toc-architecture-and-training-saes" class="nav-link" data-scroll-target="#architecture-and-training-saes"><span class="header-section-number">13.2</span> Architecture and Training SAEs</a></li>
+  <li><a href="#why-features-are-concepts" id="toc-why-features-are-concepts" class="nav-link" data-scroll-target="#why-features-are-concepts"><span class="header-section-number">13.3</span> Why Features Are Concepts</a></li>
+  <li><a href="#interpreting-saes" id="toc-interpreting-saes" class="nav-link" data-scroll-target="#interpreting-saes"><span class="header-section-number">13.4</span> Interpreting SAEs</a></li>
+  <li><a href="#what-do-saes-explain" id="toc-what-do-saes-explain" class="nav-link" data-scroll-target="#what-do-saes-explain"><span class="header-section-number">13.5</span> What do SAEs Explain</a></li>
+  <li><a href="#evaluation" id="toc-evaluation" class="nav-link" data-scroll-target="#evaluation"><span class="header-section-number">13.6</span> Evaluation</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">13.7</span> Limitations</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../2-xlm/introduction.html">Explainable Language Models</a></li><li class="breadcrumb-item"><a href="../2-xlm/method-C.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">…</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../2-xlm/introduction.html">Explainable Language Models</a></li><li class="breadcrumb-item"><a href="../2-xlm/method-C.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Method C: Sparse Autoencoders (SAEs)</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">…</span></h1>
+<h1 class="title"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Method C: Sparse Autoencoders (SAEs)</span></h1>
 </div>
 
 
@@ -382,8 +423,39 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>When an large language model (LLM) processes a sentence, it represents each token as a high-dimensional vector of activations. These activations are difficult to interpret directly, since individual dimensions rarely correspond to individual concepts, known as superposition. An sae addresses this by decomposing each activation into a small number of interpretable components. One component might indicate that the text is in French, and another that it expresses a negative opinion. Formally, let <span class="math inline">\(\mathbf{h}_t \in \mathbb{R}^{d}\)</span> denote the activation vector that the LLM computes for token <span class="math inline">\(t\)</span> at a chosen layer. The sae approximates <span class="math inline">\(\mathbf{h}_t\)</span> as a weighted sum of learned directions, referred to as features. For any given token, only a few features are active, and each has an associated activation strength.</p>
+<p>Read: - https://adamkarvonen.github.io/machine_learning/2024/06/11/sae-intuitions.html - https://www.alignmentforum.org/posts/z6QQJbtpkEAX3Aojj/interim-research-report-taking-features-out-of-superposition - https://proceedings.iclr.cc/paper_files/paper/2024/file/1fa1ab11f4bd5f94b2ec20e794dbfa3b-Paper-Conference.pdf - https://transformer-circuits.pub/2022/toy_model/index.html</p>
+<section id="neurons-and-superposition" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="neurons-and-superposition"><span class="header-section-number">13.1</span> Neurons and Superposition</h2>
+<p>A couple of points to cover - Polysemantic neurons and superposition hypothesis [move to intro?] - mention where it is explained - Linear representation hypothesis (LRH) - stays here<br>
+- How sparse coding was applied (History)</p>
+</section>
+<section id="architecture-and-training-saes" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="architecture-and-training-saes"><span class="header-section-number">13.2</span> Architecture and Training SAEs</h2>
+<ul>
+<li>https://ai.google.dev/gemma/docs/gemma_scope
+<ul>
+<li>https://colab.research.google.com/drive/1NhWjg7n0nhfW–CjtsOdw5A5J_-Bzn4r?usp=sharing</li>
+</ul></li>
+</ul>
+</section>
+<section id="why-features-are-concepts" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="why-features-are-concepts"><span class="header-section-number">13.3</span> Why Features Are Concepts</h2>
+</section>
+<section id="interpreting-saes" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="interpreting-saes"><span class="header-section-number">13.4</span> Interpreting SAEs</h2>
+</section>
+<section id="what-do-saes-explain" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="what-do-saes-explain"><span class="header-section-number">13.5</span> What do SAEs Explain</h2>
+</section>
+<section id="evaluation" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="evaluation"><span class="header-section-number">13.6</span> Evaluation</h2>
+</section>
+<section id="limitations" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="limitations"><span class="header-section-number">13.7</span> Limitations</h2>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
